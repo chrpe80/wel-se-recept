@@ -38,7 +38,7 @@ def load_user(user_id):
 
 
 def is_correct_pattern(string: str):
-    pattern = r"^([A-Za-zÅÄÖåäö][A-Za-zÅÄÖåäö \-]*[A-Za-zÅÄÖåäö]*),([0-9]+(?:\.[0-9]+)?),(tsk|msk|krm|dl|cl|ml|l|g|kg|hg|st|pkt|förp)"
+    pattern = r"^([A-Za-zÅÄÖåäö][A-Za-zÅÄÖåäö \-]*[A-Za-zÅÄÖåäö]*),([0-9]+(?:\.[0-9]+)?),(tsk|msk|krm|dl|cl|ml|l|g|kg|hg|st|pkt|förp)$"
     check = re.match(pattern, string)
     return bool(check)
 
@@ -102,6 +102,7 @@ def info():
 
 
 @app.route('/create_recipe', methods=["GET", "POST"])
+@flask_login.login_required
 def create_recipe():
     if request.method == "POST":
         recipe = {}
@@ -218,6 +219,7 @@ def show_recipe(object_id):
 
 
 @app.route('/update_recipe/<object_id>', methods=["GET", "POST"])
+@flask_login.login_required
 def update_recipe(object_id):
     object_id = ObjectId(object_id)
     col = db.get_collection("recipes")
@@ -290,6 +292,7 @@ def update_recipe(object_id):
 
 
 @app.route("/delete_recipe/<object_id>", methods=["POST"])
+@flask_login.login_required
 def delete_recipe(object_id):
     object_id = ObjectId(object_id)
     col = db.get_collection("recipes")
