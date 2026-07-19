@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/show-recipe.css') }}">
+{% endblock %}
+
+{% block title %}Info{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col">
+
+                <h1>Info</h1>
+                <div class="p-4 border rounded shadow-sm bg-white">
+                    <h2>Lägg till recept</h2>
+                    <ol>
+                        <li>Namnge ditt recept.</li>
+                        <li>Lägg till en beskrivning. Tala tex om hur många personer maten räcker till.</li>
+                        <li>Lägg till ingredienser. Man måste skriva på exakt rätt sätt. En ingrediens per rad enligt
+                            formen:
+                            namn,kvantitet,enhet. Tänk på att inte
+                            använda blanksteg. Godkända enheter är: tsk|msk|krm|dl|cl|ml|l|g|kg|hg|st|pkt|förp. Använd
+                            små bokstäver
+                            när du anger enhet.
+                        </li>
+                        <li>Lägg till instruktioner.</li>
+                        <li>Välj minst en kategori.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

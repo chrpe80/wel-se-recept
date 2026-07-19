@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, flash, redirect, url_for
+import flask_login
 from pymongo import errors
 from dotenv import load_dotenv
 from bson.objectid import ObjectId
@@ -9,8 +10,31 @@ from db import db
 load_dotenv()
 
 app = Flask(__name__)
-
 app.secret_key = os.getenv("SECRET_KEY")
+
+login_manager = flask_login.LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = "login"
+
+
+class User(flask_login.UserMixin):
+    def __init__(self, user):
+        self.id = str(user["_id"])
+        self.email = user["email"]
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    col = db.get_collection("users")
+
+    user = col.find_one({
+        "_id": ObjectId(user_id)
+    })
+
+    if user:
+        return User(user)
+
+    return None
 
 
 def is_correct_pattern(string: str):
@@ -38,7 +62,46 @@ def fix_ingredients_for_update(ingredients):
     return "\n".join(updated_ingredients)
 
 
-@app.route('/', methods=["GET", "POST"])
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+
+@app.route("/login/", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+
+        email = request.form.get("email")
+        password = request.form.get("password")
+
+        col = db.get_collection("users")
+
+        user = col.find_one({
+            "email": email
+        })
+
+        if user and user["password"] == password:
+            flask_login.login_user(User(user))
+            return redirect(url_for("create_recipe"))
+
+        flash("Fel e-post eller lösenord.")
+
+    return render_template("login.html")
+
+
+@app.route("/logout/")
+def logout():
+    flask_login.logout_user()
+    flash("Du är utloggad.")
+    return redirect(url_for("login"))
+
+
+@app.route("/info/")
+def info():
+    return render_template("info.html")
+
+
+@app.route('/create_recipe', methods=["GET", "POST"])
 def create_recipe():
     if request.method == "POST":
         recipe = {}
@@ -109,6 +172,12 @@ def search_by_category():
         "Sallader",
         "Grytor",
         "Julmat",
+        "Soppor",
+        "Kryddblandningar och marinader",
+        "Drycker",
+        "Pålägg",
+        "Bröd",
+        "Fest",
         "Annat"
     )
 

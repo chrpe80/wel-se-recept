@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/show-recipe.css') }}">
+{% endblock %}
+
+{% block title %}Start{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <h1 class="display-1">Välkommen :)</h1>
+                <p>Här kan vi dela recept för att underlätta lunchplaneringen.</p>
+                <p>/Christian</p>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+

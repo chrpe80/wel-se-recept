@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="sv" class="h-100">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,33 +11,56 @@
     <title>{% block title %}{% endblock %} | Receptsida</title>
 </head>
 
-<body>
-<nav class="navbar navbar-expand-md bg-body">
-    <div class="container-fluid">
-        <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navcol-1">
-            <span class="visually-hidden">Toggle navigation</span>
-            <span class="navbar-toggler-icon"></span>
-        </button>
+<body class="d-flex flex-column min-vh-100">
 
-        <div id="navcol-1" class="collapse navbar-collapse">
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="{{url_for('create_recipe')}}">Hem</a>
-                </li>
+<main class="mx-auto p-3 shadow-sm bg-white flex-grow-1 w-100" style="max-width: 800px;">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="{{url_for('search_by_category')}}">Sök recept</a>
-                </li>
-            </ul>
+    <nav class="navbar navbar-expand-md mb-3 mb-lg-5">
+        <div class="container">
+            <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navcol-1">
+                <span class="visually-hidden">Toggle navigation</span>
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div id="navcol-1" class="collapse navbar-collapse">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Hem</a>
+                    </li>
+
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('create_recipe') }}">Lägg till recept</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('search_by_category') }}">Sök recept</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('logout') }}">Logga ut</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('info') }}">Info</a>
+                        </li>
+
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('login') }}">Logga in</a>
+                        </li>
+                    {% endif %}
+
+                </ul>
+            </div>
         </div>
-    </div>
 
-</nav>
-<main class="mx-auto p-3" style="max-width: 800px;">
+    </nav>
+
     {% with messages = get_flashed_messages() %}
         {% if messages %}
             <ul>

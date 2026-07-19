@@ -13,7 +13,7 @@
         <div class="row">
             <div class="col">
                 <h1>SKAPA RECEPT</h1>
-                <div class="p-4 border rounded shadow-sm bg-primary-subtle">
+                <div class="p-4 border rounded shadow-sm bg-white">
                     <form action="{{ url_for('create_recipe') }}" method="POST" class="d-flex flex-column">
 
                         <div class="mb-3">
@@ -72,13 +72,50 @@
                             </div>
 
                             <div class="form-check">
-                                <input type="checkbox" class="form-check-input" name="categories" value="Annat"
+                                <input type="checkbox" class="form-check-input" name="categories" value="Soppor"
                                        id="cat6">
-                                <label class="form-check-label" for="cat6">Annat</label>
+                                <label class="form-check-label" for="cat6">Soppor</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" name="categories"
+                                       value="Kryddblandningar och marinader"
+                                       id="cat7">
+                                <label class="form-check-label" for="cat7">Kryddblandningar och marinader</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" name="categories" value="Drycker"
+                                       id="cat8">
+                                <label class="form-check-label" for="cat8">Drycker</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" name="categories" value="Pålägg"
+                                       id="cat9">
+                                <label class="form-check-label" for="cat9">Pålägg</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" name="categories" value="Bröd"
+                                       id="cat10">
+                                <label class="form-check-label" for="cat10">Bröd</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" name="categories" value="Fest"
+                                       id="cat11">
+                                <label class="form-check-label" for="cat11">Fest</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" name="categories" value="Annat"
+                                       id="cat12">
+                                <label class="form-check-label" for="cat12">Annat</label>
                             </div>
                         </fieldset>
 
-                        <input type="submit" class="btn btn-light" value="Spara">
+                        <input type="submit" class="btn btn-primary" value="Spara">
 
                     </form>
                 </div>

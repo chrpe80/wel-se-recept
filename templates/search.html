@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Skapa recept
+    Sök recept
 {% endblock %}
 
 {% block content %}
@@ -10,10 +10,11 @@
             <div class="col">
 
                 <h1>SÖK RECEPT</h1>
-                <div class="p-4 border rounded shadow-sm bg-primary-subtle">
+                <div class="p-4 border rounded shadow-sm bg-white">
                     <form action="{{ url_for('search_by_category') }}" method="POST" class="d-flex flex-column">
 
-                        <select class="form-select mb-3" name="category">
+                        <label class="form-label" for="category">Välj kategori</label>
+                        <select class="form-select mb-3" name="category" id="category">
                             {% if categories %}
                                 {% for category in categories %}
                                     <option value="{{ category }}">{{ category }}</option>
@@ -21,7 +22,7 @@
                             {% endif %}
                         </select>
 
-                        <input type="submit" class="btn btn-light" value="Sök">
+                        <input type="submit" class="btn btn-primary" value="Sök">
 
 
                     </form>
