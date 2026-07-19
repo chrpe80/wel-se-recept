@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Visa recept inom kategori
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                {% if category %}
+                    <h1>{{ category }}</h1>
+                {% endif %}
+
+                {% if results %}
+                    {% for r in results %}
+                        <ul>
+                            <li><a href="{{ url_for('show_recipe', object_id=r.get('_id')) }}">{{ r.get("name") }}</a>
+                            </li>
+                        </ul>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

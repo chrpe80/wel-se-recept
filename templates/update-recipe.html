@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/show-recipe.css') }}">
+{% endblock %}
+
+{% block title %}Uppdatera recept{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                {% if recipe %}
+                    <h1>UPPDATERA RECEPT</h1>
+                    <div class="p-4 border rounded shadow-sm bg-primary-subtle">
+                        <form action="{{ url_for('update_recipe', object_id=recipe.get('_id')) }}" method="POST"
+                              class="d-flex flex-column">
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Namn på maträtt</label>
+                                <input type="text" name="name" id="name" class="form-control"
+                                       value="{{ recipe.get('name') }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Beskrivning</label>
+                                <input type="text" name="description" id="description" class="form-control"
+                                       value="{{ recipe.get('description') }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="ingredients" class="form-label">Ingredienser</label>
+                                <textarea name="ingredients" id="ingredients" cols="30" rows="10"
+                                          class="form-control">{{ recipe.get('ingredients') }}</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="instructions" class="form-label">Instruktioner</label>
+                                <textarea name="instructions" id="instructions" cols="30" rows="10"
+                                          class="form-control">{{ recipe.get('instructions') }}</textarea>
+                            </div>
+
+                            <fieldset class="mb-3">
+                                <label class="form-label">Kategorier</label>
+
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" name="categories"
+                                           value="Gratänger och pajer" id="cat1"
+                                           {% if "gratänger och pajer" in recipe.get("categories") %}checked{% endif %}>
+                                    <label class="form-check-label" for="cat1">Gratänger och pajer</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" name="categories"
+                                           value="Såser och dressingar" id="cat2"
+                                           {% if "såser och dressingar" in recipe.get("categories") %}checked{% endif %}>
+                                    <label class="form-check-label" for="cat2">Såser och dressingar</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" name="categories" value="Sallader"
+                                           id="cat3"
+                                           {% if "sallader" in recipe.get("categories") %}checked{% endif %}>
+                                    <label class="form-check-label" for="cat3">Sallader</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" name="categories" value="Grytor"
+                                           id="cat4"
+                                           {% if "grytor" in recipe.get("categories") %}checked{% endif %}>
+                                    <label class="form-check-label" for="cat4">Grytor</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" name="categories" value="Julmat"
+                                           id="cat5"
+                                           {% if "julmat" in recipe.get("categories") %}checked{% endif %}>
+                                    <label class="form-check-label" for="cat5">Julmat</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" name="categories" value="Annat"
+                                           id="cat6"
+                                           {% if "annat" in recipe.get("categories") %}checked{% endif %}>
+                                    <label class="form-check-label" for="cat6">Annat</label>
+                                </div>
+                            </fieldset>
+
+                            <input type="submit" class="btn btn-light" value="Spara">
+
+                        </form>
+                    </div>
+
+                    </div>
+                {% endif %}
+        </div>
+    </div>
+{% endblock %}
